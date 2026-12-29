@@ -147,7 +147,7 @@ addEventListener('keydown',e=>{if(!V.on||e.metaKey||e.ctrlKey||e.altKey)return;c
   else if(k==='Home')show(0);else if(k==='End')show(V.s.p.length-1);
   else if(k===' '&&e.target.closest('.top')===null)toggle(st.clientWidth/2,st.clientHeight/2);
   else if(k==='Escape')shut();else return;e.preventDefault()});
-addEventListener('resize',()=>{if(V.on){reset();strip()}});
+new ResizeObserver(()=>{if(V.on&&V.im){reset();strip()}}).observe(st);
 
 // ---- editor
 const ed=$('ed'),K=D.sections.map(s=>s.k),names0={...D.names};let X=null,edArt=null,busy=false;
